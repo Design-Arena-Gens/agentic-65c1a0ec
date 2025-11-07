@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply min-h-screen bg-slate-950 text-white antialiased;
+  background-image: radial-gradient(
+      circle at 20% -10%,
+      rgba(108, 31, 255, 0.35),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 80% 0%,
+      rgba(56, 232, 255, 0.25),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(31, 120, 255, 0.25),
+      transparent 55%
+    );
+  background-color: #050611;
+}
+
+::selection {
+  background-color: rgba(56, 232, 255, 0.4);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.glass-panel {
+  @apply relative overflow-hidden rounded-3xl bg-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-2xl ring-1 ring-white/10;
+}
+
+.glass-panel::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at top,
+    rgba(255, 255, 255, 0.15),
+    transparent 65%
+  );
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.glass-panel::after {
+  content: "";
+  position: absolute;
+  inset: -120px;
+  background: conic-gradient(
+    from 140deg,
+    rgba(56, 232, 255, 0) 0deg,
+    rgba(56, 232, 255, 0.4) 120deg,
+    rgba(56, 232, 255, 0) 240deg
+  );
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.glass-panel:hover::after {
+  opacity: 0.35;
+}
+
+.pill-toggle {
+  @apply flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white/80 transition hover:-translate-y-0.5 hover:border-primary/60 hover:text-white hover:shadow-[0_12px_30px_rgba(56,232,255,0.25)] backdrop-blur-md;
+}
+
+.pill-toggle[data-active="true"] {
+  @apply border-primary/60 bg-primary/20 text-white shadow-[0_12px_30px_rgba(56,232,255,0.35)];
+}
+
+.floating-orb {
+  @apply absolute rounded-full blur-3xl;
+  filter: blur(120px);
+}
+
+.floating-orb:nth-child(1) {
+  @apply left-[-10rem] top-[-6rem] h-80 w-80;
+  background: radial-gradient(circle, rgba(56, 232, 255, 0.5), transparent 65%);
+}
+
+.floating-orb:nth-child(2) {
+  @apply right-[-6rem] top-[20vh] h-72 w-72;
+  background: radial-gradient(circle, rgba(109, 17, 255, 0.35), transparent 60%);
+}
+
+.floating-orb:nth-child(3) {
+  @apply left-1/2 top-[70vh] h-64 w-64 -translate-x-1/2;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 70%);
+}
